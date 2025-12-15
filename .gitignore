@@ -1,0 +1,10 @@
+# arquivos python compilados
+__pycache__/
+*.pyc
+
+# banco de dados local
+data/mercado.db
+
+# arquivos de sistema
+.DS_Store
+

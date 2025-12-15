@@ -13,10 +13,40 @@ def listar_produtos():
     print("============================\n")
 
 
-# função que verifica se existe cliente
-def validar_cliente(id_cliente):
-    cliente = session.query(Cliente).filter_by(id_cliente=id_cliente).first()
-    return cliente is not None
+# cadastra cliente automaticamente com nome padronizado
+def cadastrar_cliente_automatico():
+    novo = Cliente(nome="temporario")
+    session.add(novo)
+    session.commit()
+    session.refresh(novo)
+
+    # atualiza o nome após obter o id
+    novo.nome = f"Cliente {novo.id_cliente}"
+    session.commit()
+
+    print(f"cliente cadastrado automaticamente: {novo.nome}")
+    return novo
+
+
+# cadastra cliente manualmente, mas ainda respeitando regra do tp5
+def cadastrar_cliente_manual(nome_digitado):
+    novo = Cliente(nome="temporario")
+    session.add(novo)
+    session.commit()
+    session.refresh(novo)
+
+    # regra do tp5: nome final deve ser Cliente #
+    novo.nome = f"Cliente {novo.id_cliente}"
+    session.commit()
+
+    print(f"cliente cadastrado manualmente (nome padronizado): {novo.nome}")
+    return novo
+
+
+# busca cliente existente
+def buscar_cliente(id_cliente):
+    return session.query(Cliente).filter_by(id_cliente=id_cliente).first()
+
 
 
 # função que busca produto pelo id
